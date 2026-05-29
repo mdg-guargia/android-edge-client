@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Le port n'est PAS exposé à l'host : seul le réseau interne du compose y accède.
+    # Décommenter pour debug local :
+    # ports:
+    #   - "6379:6379"
+    networks:
+      - edge-net
+
+  gateway:
+    build:
+      context: ./gateway
+    restart: unless-stopped
+    ports:
+      - "5005:5005"          # port TCP exposé pour les clients mobiles
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      LISTEN_PORT: "5005"
+      QUEUE_NAME: "frames"
+    depends_on:
+      - redis
+    networks:
+      - edge-net
+
+  worker:
+    build:
+      context: ./worker
+    restart: unless-stopped
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      QUEUE_NAME: "frames"
+      SAVE_EVERY_N: "50"      # sauve 1 frame sur N dans /data pour vérif
+    volumes:
+      - ./data:/data          # frames sauvegardées visibles depuis l'host
+    depends_on:
+      - redis
+    networks:
+      - edge-net
+    # Pour scaler : docker compose up --scale worker=4
+
+networks:
+  edge-net:
+    driver: bridge

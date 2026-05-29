@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">ProjetEdge</string>
+
+    <!-- Configuration du serveur edge (à modifier selon l'IP de la VM) -->
+    <string name="server_host">172.20.10.9</string>
+    <string name="server_port">5005</string>
+    <string name="server_fps">10</string>
+</resources>

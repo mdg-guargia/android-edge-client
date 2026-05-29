@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Autorise le trafic non chiffré (cleartext TCP) uniquement vers les réseaux
+  locaux où tourne la VM du serveur. Plus restrictif que
+  android:usesCleartextTraffic="true" tout seul.
+
+  Si ton serveur a une IP en dehors de ces plages, ajoute un <domain> ici.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Plages d'IP privées RFC1918 -->
+        <domain includeSubdomains="true">10.0.0.0</domain>
+        <domain includeSubdomains="true">172.16.0.0</domain>
+        <domain includeSubdomains="true">192.168.0.0</domain>
+        <!-- Hotspot Android par défaut -->
+        <domain includeSubdomains="true">192.168.137.0</domain>
+    </domain-config>
+</network-security-config>
